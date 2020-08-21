@@ -1,4 +1,4 @@
-import { Wallet } from 'ethers';
+import { Wallet, Contract } from 'ethers';
 import { EtherscanProvider, TransactionResponse, Provider } from 'ethers/providers';
 import { BigNumberish } from 'ethers/utils';
 /**
@@ -19,7 +19,7 @@ export interface EthereumClient {
     getBalance(address: Address): Promise<BigNumberish>;
     getBlockNumber(): Promise<number>;
     getTransactions(address?: Address): Promise<Array<TransactionResponse>>;
-    vaultTx(addressTo: Address, amount: BigNumberish, asset: string, memo: string): Promise<TransactionResponse>;
+    vaultTx(asset: string, amount: BigNumberish, memo: string): Promise<TransactionResponse>;
     normalTx(addressTo: Address, amount: BigNumberish, asset: string): Promise<TransactionResponse>;
 }
 /**
@@ -34,12 +34,15 @@ export default class Client implements EthereumClient {
     private _address;
     private _balance;
     private _etherscan;
-    constructor(network?: Network, phrase?: Phrase);
+    private _vault;
+    constructor(network?: Network, phrase?: Phrase, vault?: string);
     /**
      * Getters
      */
     get address(): Address;
     get wallet(): Wallet;
+    get vault(): Contract;
+    set vault(vault: Contract);
     get network(): Network;
     get provider(): Provider;
     get balance(): BigNumberish;
@@ -60,6 +63,10 @@ export default class Client implements EthereumClient {
      * Set's the current network
      */
     setNetwork(network: Network): Network;
+    /**
+     * Set's the current vault contract
+     */
+    setVault(vault: string): Contract;
     /**
      * Generates a new mnemonic / phrase
      */
@@ -82,6 +89,10 @@ export default class Client implements EthereumClient {
      */
     getBalance(address?: Address): Promise<BigNumberish>;
     /**
+     * Gets the erc20 asset balance of an address
+     */
+    getERC20Balance(asset: Address, address?: Address): Promise<BigNumberish>;
+    /**
      * Gets the current block of the network
      */
     getBlockNumber(): Promise<number>;
@@ -91,9 +102,8 @@ export default class Client implements EthereumClient {
     getTransactions(address?: Address): Promise<Array<TransactionResponse>>;
     /**
      * Sends a transaction to the vault
-     * @todo add from?: string, nonce: BigNumberish, gasLimit: BigNumberish, gasPrice: BigNumberish
      */
-    vaultTx(addressTo: Address, amount: BigNumberish, memo: string): Promise<TransactionResponse>;
+    vaultTx(asset: Address, amount: BigNumberish, memo: string): Promise<TransactionResponse>;
     /**
      * Sends a transaction to the vault
      * @todo add from?: string, nonce: BigNumberish, gasLimit: BigNumberish, gasPrice: BigNumberish
