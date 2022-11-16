@@ -2,10 +2,10 @@ import { Network } from '@xchainjs/xchain-client'
 import { ThorchainAMM, Wallet } from '@xchainjs/xchain-thorchain-amm'
 import {
   Midgard,
-  RemoveLiquidityPosition,
   ThorchainCache,
   ThorchainQuery,
   Thornode,
+  WithdrawLiquidityPosition,
 } from '@xchainjs/xchain-thorchain-query'
 import { assetFromString } from '@xchainjs/xchain-util'
 
@@ -20,13 +20,13 @@ const withdrawLp = async (tcAmm: ThorchainAMM, wallet: Wallet) => {
     const assetAddress = process.argv[6] || ''
     const runeAddress = process.argv[7] || ''
 
-    const withdrawLpParams: RemoveLiquidityPosition = {
+    const withdrawLpParams: WithdrawLiquidityPosition = {
       asset,
       percentage,
       assetAddress,
       runeAddress,
     }
-    const withdraw = await tcAmm.removeLiquidityPosition(wallet, withdrawLpParams)
+    const withdraw = await tcAmm.withdrawLiquidityPosition(wallet, withdrawLpParams)
     console.log(withdraw)
   } catch (e) {
     console.error(e)
