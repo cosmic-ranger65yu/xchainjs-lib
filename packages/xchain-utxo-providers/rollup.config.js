@@ -1,6 +1,6 @@
-import commonjs from 'rollup-plugin-commonjs'
-import json from 'rollup-plugin-json'
-import resolve from 'rollup-plugin-node-resolve'
+import commonjs from '@rollup/plugin-commonjs'
+import json from '@rollup/plugin-json'
+import resolve from '@rollup/plugin-node-resolve'
 import external from 'rollup-plugin-peer-deps-external'
 import typescript from 'rollup-plugin-typescript2'
 
@@ -23,15 +23,17 @@ export default {
     },
   ],
   plugins: [
-    json({}),
     external(),
+    json({}),
     resolve({ preferBuiltins: true, browser: true }),
     typescript({
-      rollupCommonJSResolveHack: true,
+      tsconfig: 'tsconfig.json',
       exclude: '__tests__/**',
-      clean: true,
     }),
-    commonjs(),
+    commonjs({
+      include: /node_modules/,
+      exclude: '**/*.json',
+    }),
   ],
   external: [
     'readable-stream',
@@ -41,6 +43,7 @@ export default {
     'stream',
     'string_decoder',
     'axios',
-    // '@supercharge/promise-pool',
+    '@supercharge/promise-pool',
+    '@xchainjs/xchain-client',
   ],
 }
