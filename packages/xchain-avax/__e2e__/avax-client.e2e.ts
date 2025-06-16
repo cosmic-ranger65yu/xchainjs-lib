@@ -45,7 +45,7 @@ const assetRIP: TokenAsset = {
 // }
 
 defaultAvaxParams.network = Network.Mainnet
-defaultAvaxParams.phrase = process.env.TESTNET_PHRASE
+defaultAvaxParams.phrase = process.env.MAINNET_PHRASE
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 // defaultAvaxParams.dataProviders = [fakeProviders as any, avaxProviders]
 const client = new AvaxClient({
@@ -64,6 +64,10 @@ describe('xchain-evm (Avax) Integration Tests', () => {
       console.log(`${assetToString(bal.asset)} = ${bal.amount.amount()}`)
     })
     expect(balances.length).toBeGreaterThan(0)
+  })
+  it('should get address', async () => {
+    const address = await client.getAddressAsync()
+    console.log(address)
   })
   it('should fetch avax txs', async () => {
     const address = '0x55aEd0ce035883626e536254dda2F23a5b5D977f'
