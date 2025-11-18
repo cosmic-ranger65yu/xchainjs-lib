@@ -42,7 +42,7 @@
     "@cosmjs/proto-signing": "0.34.0",
     "@cosmjs/stargate": "0.34.0",
     "@scure/base": "1.1.5",
-    "@scure/bip32": "^1.7.0",
+    "@scure/bip32": "^2.0.1",
     "@xchainjs/xchain-client": "workspace:*",
     "@xchainjs/xchain-crypto": "workspace:*",
     "@xchainjs/xchain-util": "workspace:*"
